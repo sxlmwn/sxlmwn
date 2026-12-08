@@ -33,6 +33,8 @@ More soon — actively shipping.
 
 <img src="./langs.svg" width="620" alt="Top languages by bytes and by repo"/>
 
+<img src="./year.svg" width="620" alt="The year as a character map"/>
+
 <img src="./profile-3d-contrib/profile-green-animate.svg" width="620" alt="3D contribution graph"/>
 
 </div>
