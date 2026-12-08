@@ -1,0 +1,40 @@
+name: GitHub-Profile-3D-Contrib
+
+# Deliberately no push trigger: this job commits SVGs, and a push
+# trigger would make it re-run on its own commit.
+on:
+  schedule: # 18:00 UTC = 23:00 PKT
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-3d-contrib
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    name: generate-github-profile-3d-contrib
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Commit & Push
+        run: |
+          if [ -z "$(git status --porcelain -- profile-3d-contrib)" ]; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- profile-3d-contrib
+          git commit -m "3d: refresh profile contribution graph"
+          git push
